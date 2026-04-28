@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mohamed Seyam | Cybersecurity Portfolio</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0c10;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1f2a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2dd4bf;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .glass-card {
+            background: rgba(18, 22, 32, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(45, 212, 191, 0.2);
+            border-radius: 24px;
+            transition: all 0.25s ease;
+        }
+        .glass-card:hover {
+            border-color: #2dd4bf;
+            box-shadow: 0 8px 20px rgba(45, 212, 191, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid #2dd4bf;
+            color: #2dd4bf;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: #2dd4bf;
+            color: #0a0c10;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #1aa79b;
+            transform: translateY(-2px);
+        }
+        .btn-outline:hover {
+            background: rgba(45, 212, 191, 0.1);
+            transform: translateY(-2px);
+        }
+
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.3);
+        }
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff, #2dd4bf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+        .nav-links a {
+            color: #cdd9f4;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #2dd4bf;
+        }
+
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.1);
+        }
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            display: inline-block;
+            letter-spacing: -0.3px;
+            border-left: 4px solid #2dd4bf;
+            padding-left: 20px;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 0 30px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #93f9e6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #b9c7e0;
+            max-width: 600px;
+            margin-bottom: 28px;
+        }
+
+        .profile-image-area {
+            background: #0f121bd9;
+            border-radius: 50%;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 2px solid #2dd4bf;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.2);
+        }
+        .profile-image-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .default-avatar-icon {
+            font-size: 5rem;
+            color: #2dd4bf;
+            opacity: 0.7;
+        }
+
+        .contact-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .contact-badge a {
+            color: #b9c7e0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #11161f;
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        .contact-badge a:hover {
+            background: #1e2a3a;
+            color: #2dd4bf;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .skill-card {
+            background: #0f121b;
+            border-radius: 20px;
+            padding: 20px;
+            border-left: 3px solid #2dd4bf;
+        }
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tags span {
+            background: #1a1f2c;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .exp-card, .project-card {
+            background: #0f121b;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: 0.2s;
+            border: 1px solid #1e2a3a;
+        }
+        .exp-card:hover, .project-card:hover {
+            border-color: #2dd4bf;
+            background: #111724;
+        }
+        .exp-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2dd4bf;
+        }
+        .exp-sub {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .project-tech span {
+            background: #1a2538;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #5e6f8d;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-image-area {
+                width: 160px;
+                height: 160px;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">&lt;CyberPortfolio /&gt;</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Mohamed Seyam</h1>
+            <p>Cybersecurity student passionate about protecting systems, networks, and data from cyber threats. Gaining hands-on experience in vulnerability assessment, network scanning, and security awareness.</p>
+            <div class="contact-badge">
+                <a href="tel:+201145322036"><i class="fas fa-phone-alt"></i> +20 11 45322036</a>
+                <a href="mailto:mahmedmaged20@gmail.com"><i class="fas fa-envelope"></i> mahmedmaged20@gmail.com</a>
+                <a href="https://www.linkedin.com/in/mohamed-seyam-178a31231?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-shield-alt"></i> Explore My Work</a>
+                <a href="#contact" class="btn btn-outline" style="margin-right: 12px;"><i class="fas fa-paper-plane"></i> Contact Me</a>
+            </div>
+        </div>
+
+        <!-- Profile Photo - loads automatically from image file in same folder -->
+        <div class="profile-image-area" id="profileContainer">
+            <img id="profileImage" src="mohamed-seyam.jpg" alt="Profile Photo" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
+            <div id="avatarFallback" style="display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <i class="fas fa-user-astronaut default-avatar-icon"></i>
+                <span style="font-size: 0.7rem; margin-top: 5px; color: #6c86a3;">mohamed-seyam.jpg</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">About Me</div>
+        <div class="glass-card" style="padding: 30px;">
+            <p style="font-size: 1.05rem; line-height: 1.6;">I am <strong>Mohamed Seyam</strong>, a dedicated Cybersecurity student with a strong interest in protecting networks, systems, and data from evolving threats. I continuously develop my skills in information security, vulnerability analysis, and risk management. My goal is to build a solid foundation in cybersecurity and contribute to securing digital environments through practical knowledge and hands-on experience.</p>
+            <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <span><i class="fas fa-check-circle" style="color: #2dd4bf;"></i> Vulnerability Assessment</span>
+                <span><i class="fas fa-check-circle" style="color: #2dd4bf;"></i> Penetration Testing Fundamentals</span>
+                <span><i class="fas fa-check-circle" style="color: #2dd4bf;"></i> InfoSec Fundamentals</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-title">Technical & Soft Skills</div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3><i class="fas fa-shield-virus"></i> Cybersecurity</h3>
+                <div class="skill-tags">
+                    <span>Information Security Fundamentals</span>
+                    <span>Cyber Attacks (Phishing, Malware, DDoS)</span>
+                    <span>Vulnerability Assessment Basics</span>
+                    <span>Penetration Testing Fundamentals</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><i class="fas fa-network-wired"></i> Networking & Tools</h3>
+                <div class="skill-tags">
+                    <span>Networking Fundamentals</span>
+                    <span>Wireshark</span>
+                    <span>Nmap</span>
+                    <span>Windows & Linux</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><i class="fas fa-code"></i> Programming & Data</h3>
+                <div class="skill-tags">
+                    <span>Python</span>
+                    <span>Pandas / Scikit-learn</span>
+                    <span>XGBoost</span>
+                    <span>Machine Learning basics</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><i class="fas fa-users"></i> Soft Skills</h3>
+                <div class="skill-tags">
+                    <span>Analytical Thinking</span>
+                    <span>Problem Solving</span>
+                    <span>Attention to Detail</span>
+                    <span>Fast Learning</span>
+                    <span>Teamwork</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-title">Practical Experience</div>
+        <div class="exp-card">
+            <div class="exp-title">National Telecommunication Institute (NTI)</div>
+            <div class="exp-sub"><i class="far fa-calendar-alt"></i> On-site Training – 2025</div>
+            <p style="margin: 12px 0;">Built end-to-end machine learning solutions tackling real-world business and educational problems.</p>
+            <ul style="margin-left: 20px; color: #cbd5e6;">
+                <li>Designed data preprocessing pipelines including cleaning, encoding, and feature scaling using Pandas & Scikit-learn.</li>
+                <li>Trained and evaluated supervised ML models (classification & regression) using XGBoost and Scikit-learn.</li>
+                <li>Developed ML-driven solutions to improve educational workflows and risk analysis.</li>
+            </ul>
+        </div>
+        <div class="exp-card">
+            <div class="exp-title">Network Security Hands-on</div>
+            <div class="exp-sub"><i class="fas fa-laptop-code"></i> Field Projects</div>
+            <p>Practical experience in vulnerability scanning, traffic analysis using Wireshark, and network mapping via Nmap. Applied security strategies to mitigate threats.</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-title">Key Projects</div>
+        
+        <div class="project-card">
+            <h3 style="font-size: 1.4rem; margin-bottom: 8px;"><i class="fas fa-search"></i> Network Scanning & Vulnerability Assessment</h3>
+            <p>Conducted network scans to identify active hosts and potential vulnerabilities using industry-standard tools. Analyzed security risks and documented findings.</p>
+            <div class="project-tech">
+                <span>Nmap</span>
+                <span>Wireshark</span>
+                <span>Vulnerability Analysis</span>
+            </div>
+            <ul style="margin-left: 20px; margin-bottom: 12px;">
+                <li>Used Nmap to scan local networks and detect open ports.</li>
+                <li>Identified running services on each device and analyzed security risks based on open ports.</li>
+                <li>Documented results and suggested basic security improvements.</li>
+            </ul>
+            <p><strong>Skills gained:</strong> Network Scanning, Vulnerability Assessment, Basic Network Analysis</p>
+        </div>
+
+        <div class="project-card">
+            <h3 style="font-size: 1.4rem; margin-bottom: 8px;"><i class="fas fa-fish"></i> Phishing Awareness Simulation</h3>
+            <p>Simulated a phishing attack scenario to understand how cyber attacks target users and how to prevent them. Studied phishing techniques and red flags.</p>
+            <div class="project-tech">
+                <span>Social Engineering</span>
+                <span>Threat Analysis</span>
+                <span>Email Security</span>
+            </div>
+            <ul style="margin-left: 20px; margin-bottom: 12px;">
+                <li>Studied common phishing techniques and attack methods.</li>
+                <li>Created a mock phishing email for educational purposes.</li>
+                <li>Identified red flags in suspicious emails and suggested best practices to avoid phishing.</li>
+            </ul>
+            <p><strong>Skills gained:</strong> Social Engineering Awareness, Threat Analysis, Cybersecurity Awareness</p>
+        </div>
+
+        <div class="project-card">
+            <h3 style="font-size: 1.4rem; margin-bottom: 8px;"><i class="fas fa-brain"></i> ML Pipeline (Classification & Regression)</h3>
+            <p>Built during NTI training – an end-to-end machine learning pipeline including preprocessing, model training and evaluation.</p>
+            <div class="project-tech">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>Scikit-learn</span>
+                <span>XGBoost</span>
+            </div>
+            <ul style="margin-left: 20px;">
+                <li>Performed data cleaning, normalization, and encoding.</li>
+                <li>Trained classification and regression models (Random Forest, XGBoost).</li>
+                <li>Evaluated models using Accuracy, F1-score, and RMSE metrics.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title">Get in Touch</div>
+        <div class="glass-card" style="padding: 30px; text-align: center;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-bottom: 30px;">
+                <div><i class="fas fa-phone-alt fa-2x" style="color: #2dd4bf;"></i><br><strong>Phone</strong><br>+20 11 45322036</div>
+                <div><i class="fas fa-envelope fa-2x" style="color: #2dd4bf;"></i><br><strong>Email</strong><br>mahmedmaged20@gmail.com</div>
+                <div><i class="fab fa-linkedin fa-2x" style="color: #2dd4bf;"></i><br><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/mohamed-seyam-178a31231?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" style="color:#cdd9f4;">Mohamed Seyam</a></div>
+            </div>
+            <p style="margin-bottom: 20px;">Interested in internship opportunities or roles in cybersecurity, vulnerability analysis, or security awareness. Feel free to email me or connect on LinkedIn.</p>
+            <a href="mailto:mahmedmaged20@gmail.com" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send a Message</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Mohamed Seyam - Cybersecurity Portfolio | Built with modern HTML/CSS to showcase expertise and projects.</p>
+        <p style="margin-top: 8px;"><i class="fas fa-shield-alt"></i> "Securing digital environments is my priority"</p>
+    </footer>
+</div>
+
+<script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
